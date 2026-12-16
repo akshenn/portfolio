@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Akshen Sivakumar | Selected work</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Selected video work by Akshen Sivakumar, creative director and video editor in Toronto.">
+<meta name="description" content="Selected video and photo work by Akshen Sivakumar, creative director and video editor in Toronto.">
 <meta property="og:title" content="Akshen Sivakumar | Selected work">
 <meta property="og:image" content="https://akshen.info/submission/somnia-poster.jpg">
 <meta name="theme-color" content="#000000">
@@ -30,12 +30,18 @@
   .top { padding: 20px var(--gutter) 0; }
   .wordmark { display: inline-block; padding: 8px 0; font-family: var(--display); font-size: 26px; line-height: 1; letter-spacing: .01em; text-decoration: none; }
   .star { color: var(--purple-hi); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  .top nav { display: flex; gap: 1.5rem; font-size: 15px; }
+  .top nav a { padding: 10px 0; text-decoration: none; }
+  .top nav a:hover { text-decoration: underline; }
+  .top h1 { flex-basis: 100%; }
   h1 { margin: clamp(1.75rem, 4vw, 3.25rem) 0 clamp(1.75rem, 3.5vw, 3rem); font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .9; font-size: clamp(3.2rem, 9vw, 8rem); }
 
+  .section-h { margin: 0; padding: clamp(3.5rem, 8vw, 7rem) var(--gutter) clamp(1.5rem, 3vw, 2.5rem); font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .9; font-size: clamp(2.8rem, 7vw, 6rem); }
   .works { list-style: none; margin: 0; padding: 0 var(--gutter); }
   .work { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 360px); gap: clamp(1.5rem, 3vw, 3.5rem); align-items: end;
     padding: clamp(1.75rem, 3vw, 2.75rem) 0; border-top: 1px solid var(--rule); }
-  .work h2 { margin: 0 0 .75rem; font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .95; font-size: clamp(2rem, 3.4vw, 3.4rem); }
+  .work h3 { margin: 0 0 .75rem; font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .95; font-size: clamp(2rem, 3.4vw, 3.4rem); }
   .work p { margin: 0 0 .6rem; color: var(--fg-2); max-width: 40ch; }
   .work p:last-child { margin-bottom: 0; }
   .work p a { display: inline-block; padding: 8px 0; color: var(--fg); }
@@ -54,6 +60,16 @@
   .ig { container-type: inline-size; }
   .ig iframe { display: block; width: 100%; height: calc(56.25cqw + 90px); border: 0; background: #0d0d0d; }
 
+  /* photos: a pair shares one height; --r is each picture's width / height */
+  .pair { display: flex; gap: clamp(8px, 1vw, 16px); align-items: flex-start; }
+  .pair figure { flex: var(--r) 1 0; min-width: 0; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; background: #0d0d0d; }
+  figcaption { margin-top: .6rem; color: var(--fg-2); font-size: 14px; }
+  .single img { width: auto; max-width: 100%; max-height: min(88vh, 900px); }
+
+  @media (min-width: 861px) { .work:has(.single) { grid-template-columns: auto clamp(220px, 24vw, 360px); justify-content: start; } }
+
   .foot { display: flex; flex-wrap: wrap; gap: .25rem 2rem; padding: clamp(1.75rem, 3vw, 2.75rem) 0 calc(2.5rem + env(safe-area-inset-bottom)); margin: 0 var(--gutter); border-top: 1px solid var(--rule); color: var(--fg-2); font-size: 15px; }
   .foot a { display: inline-block; padding: 8px 0; color: var(--fg); }
   .foot span { padding: 8px 0; }
@@ -61,17 +77,22 @@
   @media (max-width: 860px) {
     .work { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; border-top: 0; padding: 0 0 3rem; }
     .work .media { margin: 0 calc(var(--gutter) * -1); }
+    .pair { flex-direction: column; gap: 1.1rem; }
+    .pair figure { flex: none; width: 100%; }
+    .pair figcaption { padding: 0 var(--gutter); }
+    .single img { width: 100%; max-height: none; }
   }
 </style>
 </head>
 <body>
 <header class="top">
   <a class="wordmark" href="https://akshen.info/">AKSHEN<span class="star">***</span></a>
+  <nav aria-label="On this page"><a href="#videos">Videos</a><a href="#photos">Photos</a></nav>
   <h1>Selected work</h1>
 </header>
 
 <main>
-  <ol class="works">
+  <ol class="works" id="videos" aria-label="Videos">
     <li class="work">
       <div class="media player">
         <video controls playsinline preload="none" poster="somnia-poster.jpg" aria-label="SOMNIA overview">
@@ -80,8 +101,20 @@
         </video>
       </div>
       <div>
-        <h2>SOMNIA</h2>
-        <p>SPUR Fashion Show 2026, overview. I led visual production for the sold-out show.</p>
+        <h3>SOMNIA</h3>
+        <p>SPUR Fashion Show 2026: a succinct overview of the aesthetics of scenes 1 to 4.</p>
+        <p>As head executive of visual production, I kept up rigorous communication between creative leads, choreography, props, and external teams to get this footage. The videos ran as promotional material throughout the year, and between acts at the final, sold-out show.</p>
+      </div>
+    </li>
+
+    <li class="work">
+      <div class="media player">
+        <video controls playsinline preload="none" poster="https://akshen.my.canva.site/_assets/video/5d4c0783c5f9ba9624bbec673ee9a74d.jpg" src="https://akshen.my.canva.site/_assets/video/34a19d683ef759a22d2ed86dd77ddb6e.mp4" aria-label="Havoc, SOMNIA scene 3"></video>
+      </div>
+      <div>
+        <h3>Havoc</h3>
+        <p>Scene 3 of 4, SOMNIA 2026. The theme was havoc, evoking the chaos and anxiety of corporate work culture in an aesthetic montage.</p>
+        <p>The same models wear these outfits in the final show, and the film complements its dance sequences.</p>
       </div>
     </li>
 
@@ -90,8 +123,8 @@
         <video controls playsinline preload="none" poster="titus-poster.jpg" src="../media/titus-5.mp4" aria-label="TITUS Collection runway recap"></video>
       </div>
       <div>
-        <h2>TITUS Collection</h2>
-        <p>Camcorder runway recap, TOFW Summer26.</p>
+        <h3>TITUS Collection</h3>
+        <p>Runway recap for TITUS, shot on a Sony HDR&#8209;XR150 camcorder. Summer 2026.</p>
       </div>
     </li>
 
@@ -100,8 +133,8 @@
         <iframe src="https://www.instagram.com/reel/DZGYkD8Be_y/embed/" title="Not From Earth runway recap on Instagram" loading="lazy" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div>
-        <h2>Not From Earth</h2>
-        <p>Runway recap for Magnolia, shot on a Sony HDR-XR150 camcorder.</p>
+        <h3>Not From Earth</h3>
+        <p>Runway recap for Magnolia, shot on a Sony HDR&#8209;XR150 camcorder. Summer 2026.</p>
         <p><a href="https://www.instagram.com/most.wanted.film/reel/DZGYkD8Be_y/" target="_blank" rel="noopener">Watch on Instagram</a></p>
       </div>
     </li>
@@ -111,9 +144,66 @@
         <video controls playsinline preload="none" poster="../media/las-vegas-poster.jpg" src="../media/las-vegas.mp4" aria-label="Las Vegas reel"></video>
       </div>
       <div>
-        <h2>Las Vegas</h2>
-        <p>Travel reel, 2M views on Instagram.</p>
+        <h3>Las Vegas</h3>
+        <p>A Las Vegas aesthetic montage. 1.9M views on Instagram.</p>
         <p><a href="https://www.instagram.com/most.wanted.film/reel/Dckgqu6OtDv/" target="_blank" rel="noopener">Watch on Instagram</a></p>
+      </div>
+    </li>
+  </ol>
+
+  <h2 class="section-h" id="photos">Photos</h2>
+  <ol class="works" aria-labelledby="photos">
+    <li class="work">
+      <div class="media pair">
+        <figure style="--r:0.7512"><img src="lucidity-sketch.jpg" width="791" height="1053" loading="lazy" alt="Two models lying on street signs, marked up in orange for masks and green for type"><figcaption>Layout sketch</figcaption></figure>
+        <figure style="--r:0.6293"><img src="lucidity-post.jpg" width="657" height="1044" loading="lazy" alt="The finished Lucidity promo as posted on the show's Instagram"><figcaption>Final post</figcaption></figure>
+      </div>
+      <div>
+        <h3>Lucidity</h3>
+        <p>Scene 4 of 4, SOMNIA 2026. Promo graphic for the show's Instagram.</p>
+        <p>I marked up the photo first, orange for the masks and green for the type, then built the final with torn edges and a splatter reveal.</p>
+      </div>
+    </li>
+
+    <li class="work">
+      <div class="media pair">
+        <figure style="--r:0.7146"><img src="lookbook-cover.jpg" width="746" height="1044" loading="lazy" alt="The printed SOMNIA lookbook"><figcaption>Final lookbook cover</figcaption></figure>
+        <figure style="--r:1.7818"><img src="pre-show.jpg" width="1372" height="770" loading="lazy" alt="SOMNIA pre-show graphic, with six models lying on pillows in blue light"><figcaption>Pre-show graphic</figcaption></figure>
+      </div>
+      <div>
+        <h3>SOMNIA lookbook</h3>
+        <p>SPUR Fashion Show 2026, in support of Ark Aid Mission. The same cast and look, laid out for print and for screen.</p>
+      </div>
+    </li>
+
+    <li class="work">
+      <div class="media pair">
+        <figure style="--r:1.3349"><img src="labyrinth-bts.jpg" width="1144" height="857" loading="lazy" alt="Behind the scenes: models posed around a table in an office"><figcaption>Behind the scenes, iPhone</figcaption></figure>
+        <figure style="--r:0.6017"><img src="labyrinth-post.jpg" width="645" height="1072" loading="lazy" alt="The finished Labyrinth photos as posted on the show's Instagram"><figcaption>Final post, Sony A7 III</figcaption></figure>
+      </div>
+      <div>
+        <h3>Labyrinth</h3>
+        <p>Scene 2 of 4, SOMNIA 2026. From the room as it looked on the day to the final edit, used as social media promo.</p>
+      </div>
+    </li>
+
+    <li class="work">
+      <div class="media single">
+        <figure style="--r:0.6667"><img src="havoc-phones.jpg" width="1500" height="2250" loading="lazy" alt="Two models in suits holding office phones against a white backdrop"></figure>
+      </div>
+      <div>
+        <h3>Havoc</h3>
+        <p>Scene 3 of 4, SOMNIA 2026. Promo photo for the corporate-themed scene.</p>
+      </div>
+    </li>
+
+    <li class="work">
+      <div class="media single">
+        <figure style="--r:0.8000"><img src="elitemd-ad.jpg" width="1080" height="1350" loading="lazy" alt="EliteMD Aesthetics ad for a three-session RF microneedling bundle"></figure>
+      </div>
+      <div>
+        <h3>EliteMD Aesthetics</h3>
+        <p>Ad creative for a Markham med spa's RF microneedling offer.</p>
       </div>
     </li>
   </ol>
